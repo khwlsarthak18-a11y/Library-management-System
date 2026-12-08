@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-abstract class User {
+public abstract class User {
     private int Userid;
     private String name;
     private ArrayList<Book>borrowedBook = new ArrayList<>();
@@ -19,10 +19,12 @@ abstract class User {
         }
 
     }
-    public void addBorrowBook(Book book){
+    public boolean addBorrowBook(Book book){
         if(canBorrow()){
         borrowedBook.add(book);
+        return true;
         }
+        return false;
     }
     public void removeBorrowBook(Book book){
         borrowedBook.remove(book);
@@ -36,9 +38,11 @@ abstract class User {
     public ArrayList<Book> getBorrowedBook(){
         return borrowedBook;
     }
+    @Override 
     public String toString(){
         return "User_id= "+ Userid+" ,name "+ name+" ,BorrowedBook "+borrowedBook;
     }
+    @Override 
     public boolean equals(Object o){
         if(this==o){
             return true;
@@ -49,8 +53,8 @@ abstract class User {
         User order= (User) o;
         return Userid == order.Userid;
     }
+    @Override 
     public int hashCode(){
         return Integer.hashCode(Userid);
     }
-
 }
