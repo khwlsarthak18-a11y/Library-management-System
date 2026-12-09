@@ -1,5 +1,4 @@
 import java.time.LocalDate;
-import java.time.chrono.ChronoLocalDateTime;
 import java.time.temporal.ChronoUnit;
 
 public class Transaction {
@@ -48,8 +47,30 @@ public class Transaction {
     }
     return false;
 }
-
-    
-
+public int gettransaction_id(){
+    return transaction_id;
+}
+public Book getBook(){
+    return book;
+}
+public User getUser(){
+    return user;
+}
+public LocalDate getissueDate(){
+    return issueDate;
+}
+public LocalDate getreturnDate(){
+    return returnDate;
+}
+public LocalDate getdueDate(){
+    return dueDate;
+}
+public int getFine(){
+    return fine;
+}
+@Override 
+public String toString(){
+    return "Transaction_id= "+ transaction_id+ " ,Book= "+book+ " ,User= "+ user+" ,issueDate= "+issueDate+" ,dueDate= "+dueDate+ " ,returnDate= "+ returnDate +" ,Fine= "+ fine;
+}
 
 }
