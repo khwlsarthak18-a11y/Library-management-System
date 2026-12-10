@@ -33,23 +33,24 @@ public class Library {
             System.out.println(x);
          }
     }
-    public boolean issueBook(int userId,int bookid){
-        User user=users.get(userId);
-        Book book=books.get(bookid);
-        if (user == null || book == null) {
-        return false;
+ public int issueBook(int userId, int bookId) {
+    User user = users.get(userId);
+    Book book = books.get(bookId);
+    if (user == null || book == null) {
+        return -1;
     }
-        if (!user.canBorrow()) {
-        return false;
+    if (!user.canBorrow()) {
+        return -1;
     }
-        if (!book.issueCopy()) {
-        return false;
+    if (!book.issueCopy()) {
+        return -1;
     }
-        Transaction t = new Transaction(nextTransactionId, book, user);
-        transactions.put(nextTransactionId, t);
-        nextTransactionId++;
-        user.addBorrowBook(book);
-        return true;
+    int id = nextTransactionId;
+    Transaction t = new Transaction(id, book, user);
+    transactions.put(id, t);
+    nextTransactionId++;
+    user.addBorrowBook(book);
+    return id;
 }
     public boolean returnBook(int transactionId){
         Transaction transaction =transactions.get(transactionId);
@@ -75,6 +76,14 @@ public class Library {
         }
     return result;
    }
+   public void showOverdue() {
+    for (Transaction t : transactions.values()) {
+         if(t.isOverdue() && !t.isReturned()){
+            System.out.println(t);
+         }
+         
+        }
+    }
     public String getName(){
         return name;
     }

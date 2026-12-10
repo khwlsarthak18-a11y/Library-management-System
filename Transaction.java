@@ -39,6 +39,9 @@ public class Transaction {
         int finePerDay=2;
         return (int) latedays*finePerDay;
     }
+    public boolean isReturned() {
+    return returnDate != null;
+}   
     public boolean markReturned() {
     if (returnDate == null) {
         returnDate = LocalDate.now();
