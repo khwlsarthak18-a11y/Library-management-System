@@ -55,7 +55,33 @@ public class Main {
         System.out.println(t.markReturned());     // false
         System.out.println(t.calculateFine());          // 10
 
-
+       
+        
+        Library lib = new Library("City Library");
+        System.out.println(lib.addBook(new Book(1, "Java", "X", 2)));   // true
+        System.out.println(lib.addBook(new Book(1, "Other", "Y", 1)));  // false, id 1 exists
+        System.out.println(lib.addBook(new Book(2, "C++", "Y", 1)));    // true
+        System.out.println(lib.registerUser(new Student(1, "Rahul")));  // true
+        System.out.println(lib.registerUser(new Faculty(1, "Dr. Rao"))); // false, same user id
+        lib.displayallBooks();                         // prints Java and C++ only
+        Library lib1 = new Library("City Library");
+        lib1.addBook(new Book(1, "Java", "X", 1));
+        System .out.println(lib1.issueBook(9, 1));   // false, user 9 doesn't exist
+        lib1.displayallBooks();                      // available should still be 1
+        Library lib3=new Library("knowlege centre");
+        lib3.addBook(new Book(1011,"java","jks",23));
+        lib3.registerUser(new Student(1, "Rahul"));
+        System.out.println(lib.issueBook(1, 1));    // true
+        System.out.println(lib.returnBook(1));      // true
+        System.out.println(lib.returnBook(1));      // false, already returned
+        System.out.println(lib.returnBook(99));     // false, no such transaction
+        lib3.displayallBooks();                       // available 1, not 2
+        lib3.addBook(new Book(1, "Java Basics", "X", 2));
+        lib3.addBook(new Book(2, "Advanced Java", "Y", 1));
+        lib3.addBook(new Book(3, "C++ Guide", "Z", 1));
+        System.out.println(lib3.searchByTitle("java"));    // books 1 and 2
+        System.out.println(lib3.searchByTitle("JAVA"));    // books 1 and 2 again
+        System.out.println(lib3.searchByTitle("python"));  // [] (empty list)
 
         
         
